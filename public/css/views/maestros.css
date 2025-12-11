@@ -1,0 +1,262 @@
+/* ==========================================================================
+   Maestros - Vista específica (sin estilos de tarjeta, ya están en cards.css)
+   ========================================================================== */
+
+/* ============================================
+   MAESTROS - SISTEMA DE FILTROS Y TARJETAS
+   ============================================ */
+
+/* Contenedor de filtros */
+.maestros-filters-container {
+    background: var(--card-background);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 1.25rem;
+    margin-bottom: 1.5rem;
+}
+
+.filters-row {
+    display: flex;
+    gap: 0.75rem;
+    align-items: center;
+    flex-wrap: nowrap;
+}
+
+.filters-row .search-input-wrapper {
+    flex: 0 0 280px; /* Ancho fijo de 280px */
+    max-width: 280px;
+}
+
+.filters-row .filter-select {
+    flex: 0 0 180px; /* Ancho fijo de 180px para cada select */
+    max-width: 180px;
+}
+
+.filters-row #maestros-clear-filters {
+    flex: 0 0 auto;
+    white-space: nowrap;
+}
+
+/* Input de búsqueda */
+.search-input-wrapper {
+    position: relative;
+    display: inline-block;
+    width: 100%;
+    max-width: 100%;
+    min-width: 0; /* Importante para flexbox */
+}
+
+.search-input-wrapper .search-icon,
+.search-input-wrapper i {
+    position: absolute;
+    left: 0.875rem;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #666666;
+    width: 18px;
+    height: 18px;
+    pointer-events: none;
+    z-index: 2;
+}
+
+.search-input {
+    width: 100%;
+    max-width: 100%; /* Evitar overflow */
+    min-width: 0; /* Importante para flexbox */
+    padding: 0.75rem 1rem 0.75rem 2.75rem;
+    border: 1px solid #d0d0d0;
+    border-radius: 8px;
+    background: #e8e8e8;
+    color: var(--foreground);
+    font-size: 0.9375rem;
+    transition: all 0.2s ease;
+    position: relative;
+    z-index: 1;
+    box-sizing: border-box; /* Incluir padding en el ancho */
+}
+
+.search-input:focus {
+    outline: none;
+    border-color: var(--uas-blue);
+    box-shadow: 0 0 0 3px rgba(0, 51, 102, 0.1);
+    background: #ffffff;
+}
+
+.search-input:focus ~ .search-icon,
+.search-input:focus ~ i {
+    color: var(--uas-blue);
+}
+
+.search-input::placeholder {
+    color: #888888;
+}
+
+/* Selects de filtro */
+.filter-select {
+    padding: 0.75rem 1rem;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: var(--background);
+    color: var(--foreground);
+    font-size: 0.9375rem;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    box-sizing: border-box; /* Incluir padding en el ancho */
+    width: 100%;
+    max-width: 100%;
+}
+
+.filter-select:hover {
+    border-color: var(--uas-blue);
+}
+
+.filter-select:focus {
+    outline: none;
+    border-color: var(--uas-blue);
+    box-shadow: 0 0 0 3px rgba(0, 51, 102, 0.1);
+}
+
+/* Contador de resultados */
+.maestros-counter {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.875rem 1rem;
+    background: var(--muted);
+    border-radius: 8px;
+    margin-bottom: 1.5rem;
+    color: var(--muted-foreground);
+    font-size: 0.9375rem;
+}
+
+.maestros-counter i {
+    width: 18px;
+    height: 18px;
+    color: var(--uas-blue);
+}
+
+.maestros-counter strong {
+    color: var(--foreground);
+    font-weight: 600;
+}
+
+/* Tarjetas de maestros */
+.maestro-card {
+    height: auto;
+    align-self: start; /* Cada tarjeta se alinea al inicio, no se estira */
+}
+
+/* Reducir padding del card-header para maestros */
+.maestro-card .card-header {
+    padding: 0.75rem 1rem;
+}
+
+.maestro-card .card-title {
+    font-size: 0.9375rem;
+    font-weight: 600;
+}
+
+/* Reducir padding del card-content para maestros */
+.maestro-card .card-content {
+    padding: 0.875rem 1rem;
+}
+
+.maestro-matricula {
+    font-size: 0.75rem;
+    color: var(--muted-foreground);
+    margin-top: 0.125rem;
+    display: block;
+}
+
+.maestro-compact-info {
+    display: flex;
+    flex-direction: column;
+    gap: 0.625rem;
+    padding-bottom: 0.75rem;
+    border-bottom: 1px solid var(--border);
+}
+
+/* Reducir tamaño de info-row en maestros */
+.maestro-card .info-row {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.8125rem;
+}
+
+.maestro-card .info-row i,
+.maestro-card .info-row svg {
+    width: 14px;
+    height: 14px;
+    flex-shrink: 0;
+}
+
+/* Botón de toggle */
+.maestro-toggle-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    width: 100%;
+    padding: 0.625rem;
+    margin-top: 0.75rem;
+    background: var(--muted);
+    border: none;
+    border-radius: 8px;
+    color: var(--foreground);
+    font-size: 0.8125rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.maestro-toggle-btn:hover {
+    background: var(--uas-blue-light);
+    color: var(--uas-blue);
+}
+
+.maestro-toggle-btn .toggle-icon {
+    width: 14px;
+    height: 14px;
+    transition: transform 0.3s ease;
+}
+
+/* Contenido expandible */
+.maestro-expanded-content {
+    display: flex;
+    flex-direction: column;
+    gap: 0.625rem;
+    padding-top: 0.75rem;
+    margin-top: 0.75rem;
+    border-top: 1px solid var(--border);
+    transition: max-height 0.3s ease, opacity 0.3s ease;
+    opacity: 1;
+}
+
+.maestro-expanded-content[style*="max-height: 0"] {
+    opacity: 0;
+    margin-top: 0;
+    padding-top: 0;
+}
+
+/* Responsive para filtros */
+@media (max-width: 1200px) {
+    .filters-row {
+        grid-template-columns: 1fr 1fr;
+        gap: 0.875rem;
+    }
+    
+    .search-input-wrapper {
+        grid-column: 1 / -1;
+    }
+}
+
+@media (max-width: 768px) {
+    .filters-row {
+        grid-template-columns: 1fr;
+    }
+    
+    .maestros-filters-container {
+        padding: 1rem;
+    }
+}

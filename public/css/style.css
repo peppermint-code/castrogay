@@ -1,0 +1,80 @@
+/* ==========================================================================
+   Sistema de Horarios UAS - CSS Modular
+   ========================================================================== 
+   
+   Arquitectura modular escalable organizada en:
+   
+   1. Variables - Temas y tokens de diseño
+   2. Base - Reset, animaciones y estilos base
+   3. Components - Componentes reutilizables
+   4. Layout - Estructura de la aplicación
+   5. Views - Estilos específicos de cada vista
+   6. Utilities - Clases helper
+   
+   ========================================================================== */
+
+/* ==========================================================================
+   1. Variables y Temas
+   ========================================================================== */
+@import './variables.css';
+
+/* ==========================================================================
+   2. Base
+   ========================================================================== */
+@import './base/reset.css';
+@import './base/animations.css';
+
+/* ==========================================================================
+   3. Components - Componentes reutilizables
+   ========================================================================== */
+@import './components/buttons.css';
+@import './components/forms.css';
+@import './components/cards.css';
+@import './components/modals.css';
+@import './components/tables.css';
+@import './components/toast.css';
+
+/* ==========================================================================
+   4. Layout - Estructura principal
+   ========================================================================== */
+@import './layout/main-layout.css';
+@import './layout/navbar.css';
+@import './layout/sidebar.css';
+
+/* ==========================================================================
+   5. Views - Estilos específicos por vista
+   ========================================================================== */
+@import './views/login.css';
+@import './views/dashboard.css';
+@import './views/horarios.css';
+@import './views/maestros.css';
+@import './views/asignaturas.css';
+@import './views/carga-academica.css';
+@import './views/reticula.css';
+@import './views/espacios-grupos.css';
+@import './views/plazas.css';
+@import './views/reportes.css';
+@import './views/perfiles.css';
+@import './views/mi-carga.css';
+@import './views/configuraciones.css';
+
+/* ==========================================================================
+   6. Utilities - Clases helper
+   ========================================================================== */
+@import './utilities/utilities.css';
+
+/* ==========================================================================
+   Notas de Escalabilidad:
+   
+   - Cada módulo es independiente y puede modificarse sin afectar otros
+   - Para agregar nuevos componentes, crear archivo en /components/ e importar aquí
+   - Para nuevas vistas, crear archivo en /views/ e importar aquí
+   - Las variables en variables.css permiten cambios de tema globales
+   - Los componentes usan nomenclatura BEM para evitar conflictos
+   - El orden de imports es importante: base -> components -> layout -> views -> utilities
+   
+   LEGACY: style-legacy.css se mantiene como backup pero YA NO se importa
+   ========================================================================== */
+
+
+

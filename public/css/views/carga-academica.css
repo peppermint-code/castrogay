@@ -1,0 +1,165 @@
+/* ==========================================================================
+   Carga Académica - Vista específica
+   ========================================================================== */
+
+/* Tarjetas de información dinámica (horarios) */
+.info-card {
+    border-radius: 8px;
+    font-size: 0.875rem;
+    animation: slideInFromTop 0.3s ease-out;
+}
+
+.info-card strong {
+    font-weight: 600;
+}
+
+/* Animación para aparición suave */
+@keyframes slideInFromTop {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Estilos para rangos de horarios */
+#rangos-container {
+    overflow: hidden;
+    transition: max-height 0.3s ease-out, opacity 0.3s ease-out, margin-top 0.3s ease-out;
+}
+
+#rangos-container.collapsed {
+    max-height: 0;
+    opacity: 0;
+    margin-top: 0;
+}
+
+#rangos-container.expanded {
+    max-height: 500px;
+    opacity: 1;
+    margin-top: 0.75rem;
+}
+
+.rangos-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    padding: 0.5rem;
+    background-color: #f8f9fa;
+    border-radius: 6px;
+}
+
+.rango-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.5rem 0.75rem;
+    background-color: white;
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+    font-size: 0.9rem;
+    animation: slideInRango 0.3s ease-out;
+}
+
+@keyframes slideInRango {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.rango-text {
+    color: var(--uas-blue);
+    font-weight: 500;
+}
+
+.btn-remove-rango {
+    background: none;
+    border: none;
+    color: #dc3545;
+    cursor: pointer;
+    padding: 0.25rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 4px;
+    transition: background-color 0.2s;
+}
+
+.btn-remove-rango:hover {
+    background-color: rgba(220, 53, 69, 0.1);
+}
+
+.btn-remove-rango i,
+.btn-remove-rango svg {
+    pointer-events: none;
+}
+
+.btn-quick-time {
+    padding: 0.4rem 0.75rem;
+    border-radius: 6px;
+    font-size: 0.85rem;
+    background-color: rgba(255, 183, 27, 0.1);
+    color: var(--uas-blue);
+    border: 1px solid rgba(255, 183, 27, 0.3);
+    cursor: pointer;
+    transition: all 0.2s;
+    white-space: nowrap;
+}
+
+.btn-quick-time:hover {
+    background-color: rgba(255, 183, 27, 0.2);
+    border-color: rgba(255, 183, 27, 0.5);
+}
+
+.btn-quick-time.selected {
+    background-color: var(--uas-gold);
+    color: var(--uas-blue);
+    border-color: var(--uas-gold);
+    font-weight: 600;
+}
+
+/* Modo Oscuro */
+[data-theme="dark"] .rangos-list {
+    background-color: rgba(0, 40, 77, 0.2); /* Fondo azul más suave */
+    border: 1px solid var(--border-color);
+}
+
+[data-theme="dark"] .rango-item {
+    background-color: rgba(26, 35, 50, 0.5); /* Fondo más suave que var(--card) */
+    border-color: rgba(255, 255, 255, 0.1);
+}
+
+[data-theme="dark"] .rango-text {
+    color: var(--foreground); /* Texto blanco/claro en lugar de azul */
+}
+
+/* Estilos para las tarjetas de asignaturas */
+.asignatura-card .card-header-content {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.asignatura-card .card-title-group {
+    display: flex;
+    align-items: center;
+    min-width: 0; /* Permite que el contenido se comprima */
+    flex: 1;
+}
+
+.asignatura-card .card-title-group > div:last-child {
+    min-width: 0; /* Permite que el div del título se comprima */
+    flex: 1;
+}
+
+.asignatura-card .add-grupo-btn {
+    flex-shrink: 0; /* Previene que el botón se comprima */
+}

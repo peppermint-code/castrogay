@@ -1,0 +1,230 @@
+/* ==========================================================================
+   Vista Mi Carga Académica - Estilos específicos
+   ========================================================================== */
+
+/* Contenedor principal de materias */
+.carga-materias-container {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+/* Card de materia */
+.carga-materia-card {
+    background: var(--card);
+    border: 1px solid var(--border-color);
+    border-radius: 0.5rem;
+    overflow: hidden;
+    transition: all 0.2s ease;
+}
+
+.carga-materia-card:hover {
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    border-color: var(--uas-blue);
+}
+
+[data-theme="dark"] .carga-materia-card:hover {
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+    border-color: var(--uas-gold);
+}
+
+/* Header de materia */
+.carga-materia-header {
+    background: var(--muted);
+    padding: 1rem 1.25rem;
+    border-bottom: 1px solid var(--border-color);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+}
+
+.carga-materia-info {
+    flex: 1;
+}
+
+.carga-materia-title {
+    margin: 0;
+    color: var(--uas-blue);
+    font-size: 1.125rem;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+[data-theme="dark"] .carga-materia-title {
+    color: var(--uas-gold);
+}
+
+.carga-materia-title i {
+    width: 20px;
+    height: 20px;
+}
+
+.carga-materia-meta {
+    margin-top: 0.375rem;
+    font-size: 0.875rem;
+    color: var(--muted-foreground);
+}
+
+.carga-grupo-count {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.375rem 0.875rem;
+    background: var(--uas-blue);
+    color: white;
+    border-radius: 1rem;
+    font-size: 0.875rem;
+    font-weight: 600;
+}
+
+[data-theme="dark"] .carga-grupo-count {
+    background: var(--uas-gold);
+    color: var(--uas-blue);
+}
+
+/* Content de materia */
+.carga-materia-content {
+    padding: 0;
+}
+
+/* Item de grupo */
+.carga-grupo-item {
+    padding: 1rem 1.25rem;
+    border-bottom: 1px solid var(--border-color);
+    transition: background 0.2s ease;
+}
+
+.carga-grupo-item:last-child {
+    border-bottom: none;
+}
+
+.carga-grupo-item:hover {
+    background: var(--muted);
+}
+
+.carga-grupo-header {
+    display: flex;
+    align-items: center;
+    gap: 0.625rem;
+    margin-bottom: 0.75rem;
+}
+
+.carga-grupo-badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.375rem 0.75rem;
+    background: var(--uas-blue);
+    color: white;
+    border-radius: 0.375rem;
+    font-size: 0.875rem;
+    font-weight: 600;
+    letter-spacing: 0.025em;
+}
+
+[data-theme="dark"] .carga-grupo-badge {
+    background: var(--uas-gold);
+    color: var(--uas-blue);
+}
+
+.carga-grupo-turno {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.25rem 0.625rem;
+    background: var(--muted);
+    color: var(--muted-foreground);
+    border-radius: 0.25rem;
+    font-size: 0.8125rem;
+    text-transform: uppercase;
+}
+
+.carga-grupo-details {
+    display: flex;
+    gap: 1.5rem;
+}
+
+.carga-detail-item {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.875rem;
+    color: var(--muted-foreground);
+}
+
+.carga-detail-item i {
+    width: 16px;
+    height: 16px;
+    color: var(--uas-blue);
+    flex-shrink: 0;
+}
+
+[data-theme="dark"] .carga-detail-item i {
+    color: var(--uas-gold);
+}
+
+.carga-grupo-notas {
+    margin-top: 0.75rem;
+    padding-top: 0.75rem;
+    border-top: 1px solid var(--border-color);
+    font-size: 0.875rem;
+    color: var(--muted-foreground);
+}
+
+/* Green color for icon */
+.icon-wrapper.bg-uas-green {
+    background: linear-gradient(135deg, #16a34a 0%, #15803d 100%);
+}
+
+/* Empty state */
+.empty-state {
+    text-align: center;
+    padding: 3rem 2rem;
+    color: var(--muted-foreground);
+}
+
+.empty-state i {
+    width: 64px;
+    height: 64px;
+    margin: 0 auto 1rem;
+    color: var(--muted-foreground);
+    opacity: 0.5;
+}
+
+.empty-state h3 {
+    margin: 0 0 0.5rem 0;
+    font-size: 1.25rem;
+    color: var(--foreground);
+}
+
+.empty-state p {
+    margin: 0;
+    font-size: 0.9375rem;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .carga-grupo-details {
+        flex-direction: column;
+        gap: 0.5rem;
+    }
+    
+    .carga-materia-header {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+    
+    .carga-grupo-count {
+        align-self: flex-start;
+    }
+}
+
+@media (max-width: 480px) {
+    .carga-materia-title {
+        font-size: 1rem;
+    }
+    
+    .carga-grupo-item {
+        padding: 0.875rem 1rem;
+    }
+}

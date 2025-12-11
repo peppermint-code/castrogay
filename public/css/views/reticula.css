@@ -1,0 +1,467 @@
+/* ==========================================================================
+   Retícula Académica - Vista específica
+   ========================================================================== */
+
+/* ==========================================================================
+   RETÍCULA: Accordions de Semestre
+   ========================================================================== */
+.semestre-accordion {
+    margin-bottom: 1.5rem;
+}
+
+.semestre-header {
+    display: flex;
+    align-items: center;
+    padding: 0.75rem 1rem;
+    background: var(--muted);
+    border-left: 4px solid var(--uas-gold);
+    border-radius: 4px;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.semestre-header:hover {
+    background: var(--card);
+}
+
+.semestre-header-content {
+    display: flex;
+    align-items: center;
+    width: 100%;
+    gap: 0.75rem;
+}
+
+.semestre-accordion-icon {
+    width: 20px;
+    height: 20px;
+    color: var(--uas-gold);
+    transition: transform 0.3s ease;
+}
+
+.semestre-info {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    flex: 1;
+}
+
+.semestre-title {
+    margin: 0;
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--foreground);
+}
+
+.semestre-count {
+    color: var(--muted-foreground);
+    font-weight: normal;
+    font-size: 0.875rem;
+}
+
+.semestre-grid-wrapper {
+    transition: max-height 0.3s ease-in-out, opacity 0.3s ease-in-out;
+    padding-top: 0.75rem;
+    padding-bottom: 0.5rem;
+    overflow: hidden;
+}
+
+.semestre-grid-wrapper[style*="max-height: 0"] {
+    padding-top: 0;
+    padding-bottom: 0;
+    opacity: 0;
+}
+
+.semestre-grid-wrapper .grid-container {
+    overflow: visible;
+}
+
+/* Tarjetas compactas de asignaturas en retícula */
+.asignatura-card-compacta {
+    display: flex;
+    flex-direction: column;
+}
+
+.asignatura-card-compacta .card-header {
+    padding: 0.75rem;
+}
+
+.asignatura-card-compacta .card-title {
+    font-size: 0.95rem;
+    margin: 0;
+}
+
+.asignatura-nombre-compacto {
+    display: block;
+    font-size: 0.8rem;
+    color: var(--muted-foreground);
+    font-weight: normal;
+    margin-top: 0.25rem;
+    line-height: 1.3;
+}
+
+.asignatura-card-compacta .card-content {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+    padding: 0.75rem;
+}
+
+.asignatura-card-compacta .card-content h3 {
+    font-size: 0.9rem;
+    margin-top: 0;
+    margin-bottom: 0.5rem;
+}
+
+.asignatura-card-compacta .info-row {
+    margin: 0;
+    font-size: 0.85rem;
+}
+
+/* Card clickeable con hover effect */
+.card-clickable {
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.card-clickable:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.15);
+}
+
+[data-theme="dark"] .card-clickable:hover {
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.4);
+}
+
+/* Footer de las cards de carreras */
+.card-footer {
+    border-top: 1px solid var(--border-color);
+    padding: 0.75rem 1rem;
+    background: var(--background);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-radius: 0 0 var(--radius) var(--radius);
+}
+
+/* Botón de volver */
+.btn-back {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.5rem 1rem;
+    background: transparent;
+    border: 1px solid var(--border-color);
+    border-radius: 0.5rem;
+    color: var(--foreground);
+    font-size: 0.875rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.btn-back:hover {
+    background: var(--muted);
+    border-color: var(--uas-blue);
+    color: var(--uas-blue);
+}
+
+[data-theme="dark"] .btn-back:hover {
+    background: var(--card-hover);
+    border-color: var(--uas-gold);
+    color: var(--uas-gold);
+}
+
+.btn-back i {
+    width: 16px;
+    height: 16px;
+}
+
+/* Breadcrumb */
+.breadcrumb {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: var(--muted-foreground);
+    font-size: 0.875rem;
+}
+
+.breadcrumb-item {
+    color: var(--muted-foreground);
+}
+
+.breadcrumb-item.active {
+    color: var(--foreground);
+    font-weight: 500;
+}
+
+.breadcrumb i {
+    width: 16px;
+    height: 16px;
+}
+
+/* Checkbox personalizado mejorado */
+.checkbox-container {
+    padding: 1rem;
+    background: var(--background);
+    border: 1px solid var(--border-color);
+    border-radius: 0.5rem;
+    margin-top: 0.5rem;
+}
+
+.checkbox-label-custom {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.75rem;
+    cursor: pointer;
+    margin: 0;
+}
+
+.checkbox-label-custom input[type="checkbox"] {
+    width: 20px;
+    height: 20px;
+    min-width: 20px;
+    cursor: pointer;
+    accent-color: var(--uas-blue);
+    margin-top: 2px;
+}
+
+[data-theme="dark"] .checkbox-label-custom input[type="checkbox"] {
+    accent-color: var(--uas-gold);
+}
+
+.checkbox-text {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.9375rem;
+    font-weight: 500;
+    color: var(--foreground);
+    line-height: 1.5;
+}
+
+.checkbox-text i {
+    width: 18px;
+    height: 18px;
+    color: var(--uas-blue);
+    flex-shrink: 0;
+}
+
+[data-theme="dark"] .checkbox-text i {
+    color: var(--uas-gold);
+}
+
+[data-theme="dark"] .checkbox-container {
+    background: var(--card-hover);
+    border-color: rgba(255, 255, 255, 0.1);
+}
+
+/* Estilos para carreras asignadas */
+.tag-carrera {
+    background: var(--uas-gold) !important;
+    color: var(--uas-blue) !important;
+    font-weight: 600;
+}
+
+[data-theme="dark"] .tag-carrera {
+    background: var(--uas-gold) !important;
+    color: var(--uas-blue) !important;
+}
+
+/* Checkbox items en formularios */
+.checkbox-item {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.5rem;
+    cursor: pointer;
+    border-radius: 0.25rem;
+    transition: background 0.2s ease;
+}
+
+.checkbox-item:hover {
+    background: var(--muted);
+}
+
+[data-theme="dark"] .checkbox-item:hover {
+    background: var(--card-hover);
+}
+
+.checkbox-item input[type="checkbox"] {
+    cursor: pointer;
+    accent-color: var(--uas-blue);
+    width: 18px;
+    height: 18px;
+}
+
+[data-theme="dark"] .checkbox-item input[type="checkbox"] {
+    accent-color: var(--uas-gold);
+}
+
+/* Estilos para dropdown de carreras con búsqueda */
+.carrera-search-container {
+    position: relative;
+    width: 100%;
+}
+
+.carrera-search-input {
+    width: 100%;
+    padding: 0.625rem 0.75rem;
+    border: 1px solid var(--border-color);
+    border-radius: 0.375rem;
+    background: var(--card);
+    color: var(--foreground);
+    font-size: 0.9rem;
+    transition: all 0.2s ease;
+}
+
+.carrera-search-input:focus {
+    outline: none;
+    border-color: var(--uas-blue);
+    box-shadow: 0 0 0 3px rgba(0, 51, 102, 0.1);
+}
+
+[data-theme="dark"] .carrera-search-input:focus {
+    border-color: var(--uas-gold);
+    box-shadow: 0 0 0 3px rgba(255, 183, 27, 0.1);
+}
+
+.carrera-dropdown {
+    position: absolute;
+    top: calc(100% + 4px);
+    left: 0;
+    right: 0;
+    max-height: 240px;
+    overflow-y: auto;
+    background: var(--card);
+    border: 1px solid var(--border-color);
+    border-radius: 0.375rem;
+    z-index: 1000;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.carrera-dropdown::-webkit-scrollbar {
+    width: 10px;
+}
+
+.carrera-dropdown::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.carrera-dropdown::-webkit-scrollbar-thumb {
+    background: rgba(0, 0, 0, 0.2);
+    border-radius: 5px;
+    border: 2px solid transparent;
+    background-clip: content-box;
+}
+
+.carrera-dropdown::-webkit-scrollbar-thumb:hover {
+    background: rgba(0, 0, 0, 0.3);
+    border: 2px solid transparent;
+    background-clip: content-box;
+}
+
+[data-theme="dark"] .carrera-dropdown {
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+}
+
+[data-theme="dark"] .carrera-dropdown::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.3);
+    border: 2px solid transparent;
+    background-clip: content-box;
+}
+
+[data-theme="dark"] .carrera-dropdown::-webkit-scrollbar-thumb:hover {
+    background: rgba(255, 255, 255, 0.5);
+    border: 2px solid transparent;
+    background-clip: content-box;
+}
+
+.carrera-option {
+    padding: 0.875rem 1rem;
+    cursor: pointer;
+    border-bottom: 1px solid var(--border-color);
+    transition: all 0.15s ease;
+}
+
+.carrera-option:last-child {
+    border-bottom: none;
+}
+
+.carrera-option:hover {
+    background: var(--uas-gold);
+}
+
+.carrera-option:hover .carrera-option-code {
+    color: var(--uas-blue);
+}
+
+.carrera-option:hover .carrera-option-name {
+    color: var(--uas-blue);
+}
+
+[data-theme="dark"] .carrera-option:hover {
+    background: var(--uas-gold);
+}
+
+[data-theme="dark"] .carrera-option:hover .carrera-option-code {
+    color: var(--uas-blue);
+}
+
+[data-theme="dark"] .carrera-option:hover .carrera-option-name {
+    color: var(--uas-blue);
+}
+
+.carrera-option-code {
+    font-weight: 600;
+    color: var(--uas-blue);
+    font-size: 0.9rem;
+    margin-bottom: 0.125rem;
+}
+
+[data-theme="dark"] .carrera-option-code {
+    color: var(--uas-gold);
+}
+
+.carrera-option-name {
+    font-size: 0.85rem;
+    color: var(--muted-foreground);
+}
+
+.carrera-option-empty {
+    padding: 1.5rem;
+    text-align: center;
+    color: var(--muted-foreground);
+    font-size: 0.875rem;
+    font-style: italic;
+}
+
+/* Tags de carreras seleccionadas */
+.tag-carrera-seleccionada {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.4rem 0.75rem;
+    background: var(--uas-gold);
+    color: var(--uas-blue);
+    border: none;
+    border-radius: 0.375rem;
+    font-size: 0.85rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    white-space: nowrap;
+}
+
+.tag-carrera-seleccionada:hover {
+    background: var(--uas-gold-dark);
+    transform: translateY(-1px);
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+[data-theme="dark"] .tag-carrera-seleccionada {
+    background: var(--uas-gold);
+    color: var(--uas-blue);
+}
+
+[data-theme="dark"] .tag-carrera-seleccionada:hover {
+    background: var(--uas-gold-dark);
+}

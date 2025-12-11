@@ -1,0 +1,325 @@
+/* ==========================================================================
+   Vista de Perfiles - Estilos específicos
+   ========================================================================== */
+
+/* Grid de permisos personalizados */
+.permisos-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 0.625rem;
+}
+
+/* Card de módulo de permisos */
+.permiso-module-card {
+    background: var(--background);
+    border: 1px solid var(--border-color);
+    border-radius: 0.5rem;
+    overflow: hidden;
+    transition: all 0.2s ease;
+}
+
+.permiso-module-card:hover {
+    border-color: var(--uas-blue);
+    box-shadow: 0 2px 8px rgba(0, 85, 149, 0.1);
+}
+
+[data-theme="dark"] .permiso-module-card:hover {
+    border-color: var(--uas-gold);
+    box-shadow: 0 2px 8px rgba(255, 209, 0, 0.1);
+}
+
+/* Header del módulo */
+.permiso-module-header {
+    background: linear-gradient(135deg, var(--muted) 0%, var(--background) 100%);
+    padding: 0.625rem 0.75rem;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.permiso-module-label {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    cursor: pointer;
+    margin: 0;
+    font-weight: 600;
+    font-size: 0.875rem;
+    color: var(--foreground);
+    user-select: none;
+}
+
+.permiso-module-label:hover .permiso-module-name {
+    color: var(--uas-blue);
+}
+
+[data-theme="dark"] .permiso-module-label:hover .permiso-module-name {
+    color: var(--uas-gold);
+}
+
+.permiso-module-checkbox {
+    width: 16px;
+    height: 16px;
+    min-width: 16px;
+    cursor: pointer;
+    accent-color: var(--uas-blue);
+    margin: 0;
+}
+
+[data-theme="dark"] .permiso-module-checkbox {
+    accent-color: var(--uas-gold);
+}
+
+.permiso-module-name {
+    flex: 1;
+    transition: color 0.2s ease;
+}
+
+.permiso-module-label i {
+    width: 15px;
+    height: 15px;
+    flex-shrink: 0;
+}
+
+/* Contenedor de acciones */
+.permiso-actions-container {
+    padding: 0.625rem 0.75rem;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.375rem;
+    align-items: center;
+}
+
+/* Label de acción individual */
+.permiso-action-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.375rem;
+    padding: 0.375rem 0.625rem;
+    border-radius: 0.375rem;
+    cursor: pointer;
+    font-size: 0.8125rem;
+    color: var(--muted-foreground);
+    transition: all 0.2s ease;
+    user-select: none;
+    background: var(--background);
+    border: 1px solid var(--border-color);
+    white-space: nowrap;
+}
+
+.permiso-action-label:hover {
+    background: var(--muted);
+    color: var(--foreground);
+    border-color: var(--uas-blue);
+    transform: translateY(-1px);
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+[data-theme="dark"] .permiso-action-label:hover {
+    border-color: var(--uas-gold);
+}
+
+.permiso-checkbox {
+    width: 14px;
+    height: 14px;
+    min-width: 14px;
+    cursor: pointer;
+    accent-color: var(--uas-blue);
+    margin: 0;
+}
+
+[data-theme="dark"] .permiso-checkbox {
+    accent-color: var(--uas-gold);
+}
+
+.permiso-action-label i {
+    width: 14px;
+    height: 14px;
+    color: var(--muted-foreground);
+    transition: color 0.2s ease;
+}
+
+.permiso-action-label:hover i {
+    color: var(--uas-blue);
+}
+
+[data-theme="dark"] .permiso-action-label:hover i {
+    color: var(--uas-gold);
+}
+
+.permiso-action-label input:checked ~ span {
+    color: var(--foreground);
+    font-weight: 600;
+}
+
+.permiso-action-label:has(input:checked) {
+    background: var(--uas-blue);
+    color: white;
+    border-color: var(--uas-blue);
+    box-shadow: 0 2px 4px rgba(0, 85, 149, 0.2);
+}
+
+[data-theme="dark"] .permiso-action-label:has(input:checked) {
+    background: var(--uas-gold);
+    color: var(--uas-blue);
+    border-color: var(--uas-gold);
+    box-shadow: 0 2px 4px rgba(255, 209, 0, 0.2);
+}
+
+.permiso-action-label:has(input:checked) i {
+    color: white;
+}
+
+[data-theme="dark"] .permiso-action-label:has(input:checked) i {
+    color: var(--uas-blue);
+}
+
+.permiso-action-label:has(input:checked) span {
+    color: white;
+}
+
+[data-theme="dark"] .permiso-action-label:has(input:checked) span {
+    color: var(--uas-blue);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .permisos-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* ==========================================================================
+   Cards de usuarios/perfiles
+   ========================================================================== */
+
+.perfil-card {
+    background: var(--card);
+    border: 1px solid var(--border-color);
+    border-radius: 0.5rem;
+    padding: 1rem;
+    transition: all 0.2s ease;
+}
+
+.perfil-card:hover {
+    border-color: var(--uas-blue);
+    box-shadow: 0 2px 8px rgba(0, 85, 149, 0.1);
+}
+
+[data-theme="dark"] .perfil-card:hover {
+    border-color: var(--uas-gold);
+    box-shadow: 0 2px 8px rgba(255, 209, 0, 0.1);
+}
+
+.perfil-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 0.75rem;
+}
+
+.perfil-nombre {
+    font-weight: 600;
+    font-size: 1.0625rem;
+    color: var(--foreground);
+}
+
+.perfil-rol-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+    padding: 0.25rem 0.5rem;
+    border-radius: 0.25rem;
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.025em;
+}
+
+.perfil-rol-badge.administrador {
+    background: rgba(220, 38, 38, 0.1);
+    color: #dc2626;
+}
+
+.perfil-rol-badge.jefe_academico {
+    background: rgba(0, 85, 149, 0.1);
+    color: var(--uas-blue);
+}
+
+.perfil-rol-badge.supervisor {
+    background: rgba(255, 209, 0, 0.1);
+    color: #ca8a04;
+}
+
+.perfil-rol-badge.maestro {
+    background: rgba(34, 197, 94, 0.1);
+    color: #16a34a;
+}
+
+[data-theme="dark"] .perfil-rol-badge.administrador {
+    background: rgba(220, 38, 38, 0.2);
+    color: #f87171;
+}
+
+[data-theme="dark"] .perfil-rol-badge.jefe_academico {
+    background: rgba(255, 209, 0, 0.2);
+    color: var(--uas-gold);
+}
+
+[data-theme="dark"] .perfil-rol-badge.supervisor {
+    background: rgba(255, 209, 0, 0.15);
+    color: #fbbf24;
+}
+
+[data-theme="dark"] .perfil-rol-badge.maestro {
+    background: rgba(34, 197, 94, 0.2);
+    color: #4ade80;
+}
+
+.perfil-info {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    color: var(--muted-foreground);
+    font-size: 0.875rem;
+}
+
+.perfil-info-item {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.perfil-info-item i {
+    width: 16px;
+    height: 16px;
+    color: var(--uas-blue);
+}
+
+[data-theme="dark"] .perfil-info-item i {
+    color: var(--uas-gold);
+}
+
+/* Badges de roles adicionales */
+.roles-adicionales-container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-top: 0.5rem;
+}
+
+.rol-adicional-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+    padding: 0.25rem 0.5rem;
+    border-radius: 0.25rem;
+    font-size: 0.75rem;
+    font-weight: 500;
+    background: var(--muted);
+    color: var(--foreground);
+    border: 1px solid var(--border-color);
+}
+
+.rol-adicional-badge i {
+    width: 12px;
+    height: 12px;
+}

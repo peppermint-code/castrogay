@@ -1,0 +1,74 @@
+/* ==========================================================================
+   Variables CSS - Tema y colores institucionales UAS
+   ========================================================================== */
+
+:root {
+    /* Colores institucionales */
+    --uas-blue: #003366;
+    --uas-blue-light: #004f99;
+    --uas-gold: #FFB71B;
+    --uas-gold-dark: #C5A572;
+    
+    /* Colores base */
+    --background: #F8F9FA;
+    --foreground: #333333;
+    --card: #ffffff;
+    --card-hover: #f8f9fa;
+    --muted-foreground: #6C757D;
+    --destructive: #DC3545;
+    --border-color: rgba(0, 51, 102, 0.15);
+    --ring-color: #003366;
+    --sidebar-foreground: #ffffff;
+    
+    /* Espaciado */
+    --radius: 1rem;
+    
+    /* Sombras */
+    --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+    --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+    --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+}
+
+/* Modo Oscuro */
+[data-theme="dark"] {
+    /* Colores institucionales ajustados para tema oscuro */
+    --uas-blue: #00284d;
+    --uas-blue-light: #003d66;
+    --uas-gold: #FFB71B;
+    --uas-gold-dark: #e6a617;
+    
+    /* Fondos oscuros */
+    --background: #0b1620;
+    --card: #1a2332;
+    --card-hover: #202a3a;
+    
+    /* Textos */
+    --foreground: #e8eaed;
+    --muted-foreground: #9ca3af;
+    
+    /* Bordes */
+    --border-color: rgba(255, 255, 255, 0.08);
+    
+    /* Estados */
+    --destructive: #ff5252;
+    --ring-color: #FFB71B;
+    --sidebar-foreground: #ffffff;
+    
+    /* Sombras oscuras */
+    --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.3);
+    --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.4);
+    --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.5);
+}
+
+/* Transiciones suaves al cambiar tema */
+body,
+.card,
+.sidebar,
+.topbar,
+.modal-container,
+input,
+select,
+textarea,
+button {
+    transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease;
+}

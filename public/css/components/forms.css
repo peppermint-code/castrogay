@@ -1,0 +1,555 @@
+/* ==========================================================================
+   FORMS - Formularios y Elementos de Entrada
+   ========================================================================== */
+
+/* Regla base y genérica para todos los botones */
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    padding: 0.75rem 1.5rem;
+    border-radius: var(--radius);
+    border: 1px solid transparent;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background-color 0.2s, color 0.2s, border-color 0.2s;
+}
+
+/* Iconos dentro de botones no deben interceptar clicks */
+.btn svg,
+.btn i {
+    pointer-events: none;
+}
+
+/* --- Variantes de Color --- */
+.btn-primary {
+    background-color: var(--uas-blue);
+    color: white;
+}
+.btn-primary:hover {
+    background-color: var(--uas-blue-light);
+}
+
+.btn-secondary {
+    background-color: var(--uas-blue);
+    color: white;
+}
+.btn-secondary:hover {
+    background-color: var(--uas-blue-light);
+}
+
+.btn-ghost {
+    background-color: transparent;
+    color: var(--sidebar-foreground);
+    padding: 0.4rem 0.7rem;
+    flex-shrink: 0;
+    font-size: 0.9rem;
+}
+.btn-ghost:hover {
+    background-color: var(--uas-blue-light);
+}
+
+.btn-outline {
+    border-color: var(--border-color);
+    background-color: white;
+    color: var(--foreground);
+}
+.btn-outline:hover {
+    background-color: #f1f1f1;
+}
+
+.btn-danger {
+    background-color: #dc3545;
+    color: white;
+    border: none;
+}
+.btn-danger:hover {
+    background-color: #c82333;
+}
+
+/* --- Reglas Específicas por Contexto --- */
+.login-content .btn-primary {
+    width: 100%;
+    margin-top: 1rem;
+}
+
+.modal-footer .btn {
+    flex: 1;
+}
+
+/* Form Groups */
+.form-group {
+    margin-bottom: 1rem;
+    position: relative;
+    z-index: auto;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 0.5rem;
+    font-weight: 500;
+    color: var(--foreground);
+}
+
+.form-group input, .form-group select {
+    width: 100%;
+    padding: 0.75rem;
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius);
+    box-sizing: border-box;
+    font-size: 0.95rem;
+    transition: all 0.2s ease;
+    background-color: var(--card);
+    color: var(--foreground);
+}
+
+.form-group input:focus, .form-group select:focus {
+    outline: none;
+    border-color: var(--uas-blue);
+    box-shadow: 0 0 0 3px rgba(0, 51, 102, 0.1);
+}
+
+/* Estilos específicos para textarea */
+.form-group textarea {
+    width: 100%;
+    padding: 0.75rem;
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    box-sizing: border-box;
+    font-size: 0.95rem;
+    font-family: inherit;
+    transition: all 0.2s ease;
+    background-color: #f5f5f5;
+    color: var(--foreground);
+    resize: vertical;
+    min-height: 80px;
+}
+
+[data-theme="dark"] .form-group textarea {
+    background-color: rgba(255, 255, 255, 0.05);
+    border-color: rgba(255, 255, 255, 0.1);
+}
+
+.form-group textarea:focus {
+    outline: none;
+    border-color: var(--uas-blue);
+    box-shadow: 0 0 0 3px rgba(0, 51, 102, 0.1);
+    background-color: #ffffff;
+}
+
+[data-theme="dark"] .form-group textarea:focus {
+    background-color: rgba(255, 255, 255, 0.08);
+    border-color: var(--uas-blue);
+}
+
+.form-group select {
+    appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='%23003366' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 0.75rem center;
+    background-size: 1.25rem;
+    padding-right: 2.5rem;
+    cursor: pointer;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+    border-radius: 0.75rem 0.75rem 0.5rem 0.5rem;
+    border-bottom-width: 2px;
+    position: relative;
+}
+
+.form-group select::after {
+    content: '';
+    position: absolute;
+    bottom: -2px;
+    left: 5%;
+    right: 5%;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, var(--uas-gold), transparent);
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.form-group select:focus,
+.form-group select:active {
+    border-radius: 0.75rem 0.75rem 0.5rem 0.5rem;
+    border-bottom: 3px solid var(--uas-gold);
+    box-shadow: 
+        0 2px 8px rgba(0, 51, 102, 0.1),
+        0 6px 0 0 var(--uas-gold),
+        0 8px 4px -2px rgba(255, 183, 27, 0.3);
+    padding-bottom: 0.85rem;
+}
+
+.form-group select option {
+    padding: 0.75rem;
+    background-color: var(--card);
+    color: var(--foreground);
+    font-size: 0.95rem;
+    border-radius: 0;
+}
+
+.form-group select option:hover {
+    background: linear-gradient(90deg, var(--uas-gold) 0%, rgba(255, 183, 27, 0.9) 100%);
+    color: var(--uas-blue);
+    font-weight: 500;
+}
+
+.form-group select option:checked,
+.form-group select option:checked:hover {
+    background: var(--uas-gold);
+    color: var(--uas-blue);
+    font-weight: 600;
+}
+
+.form-group select option:disabled {
+    color: var(--muted-foreground);
+    opacity: 0.6;
+}
+
+.form-group select:hover {
+    border-color: var(--uas-blue-light);
+    background-color: #f8f9fa;
+    box-shadow: 0 2px 6px rgba(0, 51, 102, 0.1), 0 6px 0 -4px rgba(0, 51, 102, 0.05);
+    transform: translateY(-1px);
+}
+
+/* ==========================================================================
+   Custom Select Dropdown
+   ========================================================================== */
+.custom-select {
+    position: relative;
+    width: 100%;
+    z-index: 1000;
+}
+
+.custom-select.open {
+    z-index: 10000;
+}
+
+.custom-select-button {
+    width: 100%;
+    padding: 0.625rem 0.75rem;
+    padding-right: 2.25rem;
+    border: 1px solid var(--border-color);
+    border-radius: 0.75rem 0.75rem 0.5rem 0.5rem;
+    background-color: var(--card);
+    color: var(--foreground);
+    font-size: 0.875rem;
+    text-align: left;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: relative;
+}
+
+.custom-select-button:hover {
+    border-color: var(--uas-blue-light);
+    background-color: #f8f9fa;
+    box-shadow: 0 2px 6px rgba(0, 51, 102, 0.1);
+    transform: translateY(-1px);
+}
+
+.custom-select-button:focus {
+    outline: none;
+    border-color: var(--uas-blue);
+    box-shadow: 0 0 0 3px rgba(0, 51, 102, 0.1);
+}
+
+.custom-select.open .custom-select-button {
+    border-radius: 0.75rem 0.75rem 0.5rem 0.5rem;
+    border-bottom: 2px solid var(--uas-blue);
+    box-shadow: 
+        0 2px 8px rgba(0, 51, 102, 0.1),
+        0 5px 0 0 var(--uas-blue);
+    padding-bottom: 0.725rem;
+}
+
+.custom-select-value {
+    flex: 1;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.custom-select-icon {
+    position: absolute;
+    right: 0.625rem;
+    transition: transform 0.2s ease;
+    color: var(--uas-blue);
+    flex-shrink: 0;
+    width: 18px;
+    height: 18px;
+}
+
+.custom-select.open .custom-select-icon {
+    transform: rotate(180deg);
+    color: var(--uas-gold);
+}
+
+.custom-select-dropdown {
+    position: absolute;
+    top: calc(100% + 6px);
+    left: 0;
+    right: 0;
+    background-color: #ffffff !important;
+    border: 1px solid var(--border-color);
+    border-radius: 0.5rem;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+    z-index: 99999;
+    max-height: 200px;
+    overflow-y: auto;
+    overflow-x: hidden;
+    display: none;
+    opacity: 0;
+    transition: opacity 0.15s ease;
+}
+
+.modal-body .custom-select-dropdown {
+    position: fixed;
+    max-height: 250px;
+}
+
+.custom-select-dropdown.show {
+    display: block;
+    opacity: 1 !important;
+}
+
+.custom-select-search-container {
+    padding: 0.5rem;
+    border-bottom: 1px solid var(--border-color);
+    background-color: var(--background);
+}
+
+.custom-select-search {
+    width: 100%;
+    padding: 0.5rem 0.75rem;
+    border: 1px solid var(--border-color);
+    border-radius: 0.375rem;
+    background-color: var(--card);
+    color: var(--foreground);
+    font-size: 0.875rem;
+    outline: none;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.custom-select-search:focus {
+    border-color: var(--uas-blue);
+    box-shadow: 0 0 0 3px rgba(0, 51, 102, 0.1);
+}
+
+.custom-select-search::placeholder {
+    color: var(--muted-foreground);
+    opacity: 0.7;
+}
+
+.custom-select-options {
+    list-style: none;
+    margin: 0;
+    padding: 0.5rem 0;
+}
+
+.custom-select-option {
+    padding: 0.75rem 1rem;
+    cursor: pointer;
+    transition: all 0.15s ease;
+    color: var(--foreground);
+    font-size: 0.95rem;
+}
+
+.custom-select-option:hover {
+    background: linear-gradient(90deg, var(--uas-gold) 0%, rgba(255, 183, 27, 0.9) 100%);
+    color: var(--uas-blue);
+    font-weight: 500;
+}
+
+.custom-select-option.selected {
+    font-weight: 600;
+    position: relative;
+}
+
+.custom-select-option.selected::after {
+    content: '✓';
+    position: absolute;
+    right: 1rem;
+    font-weight: bold;
+}
+
+.custom-select-option:focus {
+    outline: none;
+    background: linear-gradient(90deg, var(--uas-gold) 0%, rgba(255, 183, 27, 0.9) 100%);
+    color: var(--uas-blue);
+}
+
+.custom-select-dropdown::-webkit-scrollbar {
+    width: 8px;
+}
+
+.custom-select-dropdown::-webkit-scrollbar-track {
+    background: var(--background);
+    border-radius: 0 0.5rem 0.5rem 0;
+}
+
+.custom-select-dropdown::-webkit-scrollbar-thumb {
+    background: var(--uas-gold);
+    border-radius: 4px;
+}
+
+.custom-select-dropdown::-webkit-scrollbar-thumb:hover {
+    background: var(--uas-gold-dark);
+}
+
+.custom-select.disabled .custom-select-button,
+.custom-select.disabled .custom-select-button:hover {
+    background-color: #e9ecef;
+    color: #6c757d;
+    cursor: not-allowed;
+    opacity: 0.6;
+    pointer-events: none;
+    border-color: #ced4da;
+    box-shadow: none;
+    transform: none;
+}
+
+.custom-select.disabled .custom-select-icon {
+    color: #6c757d;
+    opacity: 0.5;
+}
+
+.custom-select.disabled .custom-select-button:focus {
+    box-shadow: none;
+    border-color: #ced4da;
+}
+
+.form-group select option {
+    padding: 0.875rem 0.75rem;
+    background-color: white;
+    color: var(--foreground);
+    font-size: 0.95rem;
+    cursor: pointer;
+}
+
+.form-group select option:hover,
+.form-group select option:checked {
+    background-color: var(--uas-blue);
+    color: white;
+    font-weight: 500;
+}
+
+.form-group select option:disabled {
+    color: var(--muted-foreground);
+    cursor: not-allowed;
+}
+
+/* Input with Icon */
+.input-with-icon {
+    position: relative;
+    display: block;
+    width: 100%;
+}
+
+.input-with-icon svg, 
+.input-with-icon i {
+    position: absolute;
+    left: 14px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--uas-gold);
+    width: 20px;
+    height: 20px;
+    pointer-events: none;
+    z-index: 10;
+}
+
+.form-group .input-with-icon input {
+    padding-left: 48px !important;
+    width: 100%;
+    position: relative;
+}
+
+.form-hint {
+    font-size: 0.75rem;
+    color: var(--muted-foreground);
+    margin-top: 0.5rem;
+}
+
+.error {
+    background-color: #f8d7da;
+    color: #721c24;
+    border: 1px solid #f5c6cb;
+    padding: 0.75rem;
+    border-radius: var(--radius);
+    margin-bottom: 1rem;
+    text-align: center;
+}
+
+/* Dark Theme Adjustments for Forms */
+[data-theme="dark"] .form-group input,
+[data-theme="dark"] .form-group select,
+[data-theme="dark"] .form-group textarea {
+    background-color: var(--background);
+    color: var(--foreground);
+    border-color: var(--border-color);
+}
+
+[data-theme="dark"] .form-group input:focus,
+[data-theme="dark"] .form-group select:focus,
+[data-theme="dark"] .form-group textarea:focus {
+    background-color: var(--card);
+    border-color: var(--uas-gold);
+    box-shadow: 0 0 0 3px rgba(255, 183, 27, 0.1);
+}
+
+[data-theme="dark"] .form-group select {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='%23FFB71B' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
+}
+
+[data-theme="dark"] .form-group select:focus,
+[data-theme="dark"] .form-group select:active {
+    border-bottom: 3px solid var(--uas-gold);
+    box-shadow: 
+        0 2px 8px rgba(255, 183, 27, 0.2),
+        0 6px 0 0 var(--uas-gold),
+        0 8px 4px -2px rgba(255, 183, 27, 0.4);
+}
+
+[data-theme="dark"] .form-group select:hover {
+    border-color: var(--uas-gold);
+    background-color: rgba(255, 183, 27, 0.05);
+}
+
+[data-theme="dark"] .form-group select option {
+    background-color: var(--card);
+    color: var(--foreground);
+}
+
+[data-theme="dark"] .form-group select option:hover {
+    background: linear-gradient(90deg, var(--uas-gold) 0%, rgba(255, 183, 27, 0.9) 100%);
+    color: var(--uas-blue);
+}
+
+[data-theme="dark"] .custom-select-button {
+    background-color: var(--background);
+    border-color: var(--border-color);
+    color: var(--foreground);
+}
+
+[data-theme="dark"] .custom-select-button:hover {
+    border-color: var(--uas-gold);
+    background-color: rgba(255, 183, 27, 0.05);
+}
+
+[data-theme="dark"] .custom-select-dropdown {
+    background-color: #1a2332 !important;
+    border-color: var(--border-color);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.8);
+    opacity: 1 !important;
+}
+
+[data-theme="dark"] .custom-select-option:hover {
+    background: linear-gradient(90deg, var(--uas-gold) 0%, rgba(255, 183, 27, 0.9) 100%);
+    color: var(--uas-blue);
+}

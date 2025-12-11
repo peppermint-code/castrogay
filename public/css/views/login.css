@@ -1,0 +1,186 @@
+/* ==========================================================================
+   LOGIN - Vista de Inicio de Sesión
+   ========================================================================== */
+
+.login-container {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    padding: 1rem;
+    background: linear-gradient(to bottom right, var(--uas-blue), var(--uas-blue-light), var(--uas-blue));
+    animation: fadeIn 0.6s ease-out;
+}
+
+.login-card {
+    width: 100%;
+    max-width: 25rem;
+    background-color: white;
+    border-radius: var(--radius);
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+    transition: all 0.4s ease-in-out;
+    animation: slideIn 0.8s ease-out;
+    overflow: visible;
+}
+
+.login-header {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+    text-align: center;
+    padding: 1.5rem;
+}
+
+.login-header .logo-container {
+    display: flex;
+    background-color: var(--uas-gold);
+    padding: 1rem;
+    border-radius: 1rem;
+}
+
+.login-header .logo-icon {
+    width: 4rem;
+    height: 4rem;
+    color: var(--uas-blue);
+}
+
+.login-header h1 {
+    color: var(--uas-blue);
+    font-size: 1.5rem;
+    font-weight: 600;
+    margin: 0;
+}
+
+.login-header p {
+    color: var(--muted-foreground);
+    margin: 0;
+    margin-top: -0.75rem;
+}
+
+.login-content {
+    padding: 1.5rem;
+    overflow: visible;
+}
+
+.login-content form {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    overflow: visible;
+}
+
+/* Asegurar que el custom select en el login sea visible */
+#login-view .form-group {
+    position: relative;
+    overflow: visible;
+}
+
+#login-view .custom-select {
+    position: relative;
+    z-index: 10;
+}
+
+.auth-toggle {
+    text-align: center;
+    margin-top: 0;
+}
+
+.auth-toggle a {
+    color: var(--uas-blue);
+    text-decoration: none;
+    font-size: 0.875rem;
+    transition: color 0.2s;
+}
+
+.auth-toggle a:hover {
+    color: var(--uas-gold);
+}
+
+/* Dark Theme Adjustments */
+[data-theme="dark"] .login-container {
+    background: linear-gradient(to bottom right, #001a33, #002952, #001a33);
+}
+
+[data-theme="dark"] .login-card {
+    background-color: var(--card);
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+}
+
+[data-theme="dark"] .login-header h1 {
+    color: var(--uas-gold);
+}
+
+[data-theme="dark"] .login-header p {
+    color: var(--muted-foreground);
+}
+
+[data-theme="dark"] .auth-toggle a {
+    color: var(--uas-gold);
+}
+
+[data-theme="dark"] .auth-toggle a:hover {
+    color: #ffd66b;
+}
+
+/* Responsive - Mobile */
+@media (max-width: 768px) {
+    #login-view {
+        padding: 1rem;
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: linear-gradient(to bottom right, var(--uas-blue), var(--uas-blue-light), var(--uas-blue));
+    }
+    
+    .login-card {
+        max-width: 95%;
+        width: 95%;
+        min-height: auto;
+        padding: 1.5rem 1.25rem;
+        margin: 0 auto;
+        border-radius: 20px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+    }
+    
+    .login-card .login-header {
+        padding: 1rem 0;
+    }
+    
+    .login-card .logo-container {
+        padding: 0.75rem;
+    }
+    
+    .login-card .logo-icon {
+        width: 3rem;
+        height: 3rem;
+    }
+    
+    .login-card h2 {
+        font-size: 1.25rem;
+        margin: 0.5rem 0;
+    }
+    
+    .login-card h1 {
+        font-size: 1.3rem;
+    }
+    
+    .login-card p {
+        font-size: 0.85rem;
+    }
+    
+    .login-card .form-group {
+        margin-bottom: 0.75rem;
+    }
+    
+    .login-card input {
+        padding: 0.65rem 0.75rem;
+        font-size: 0.9rem;
+    }
+    
+    .login-card .btn {
+        padding: 0.75rem;
+        font-size: 0.95rem;
+    }
+}

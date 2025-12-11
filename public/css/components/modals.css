@@ -1,0 +1,752 @@
+/* ==========================================================================
+   MODALS - Ventanas Modales
+   ========================================================================== */
+
+.modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background-color: rgba(0,0,0,0.5);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+    animation: fadeIn 0.2s ease-out;
+    padding: 2rem;
+    overflow-y: auto;
+}
+
+.modal-backdrop.closing {
+    animation: fadeOut 0.2s ease-out forwards;
+}
+
+.modal-container {
+    background-color: #ffffff !important;
+    border-radius: 20px;
+    width: 100%;
+    max-width: 600px;
+    max-height: calc(100vh - 4rem);
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+    animation: slideIn 0.3s ease-out;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    margin: auto;
+}
+
+.modal-container.modal-large {
+    max-width: 900px;
+}
+
+.modal-backdrop.closing .modal-container {
+    animation: slideOut 0.2s ease-out forwards;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes fadeOut {
+    from {
+        opacity: 1;
+    }
+    to {
+        opacity: 0;
+    }
+}
+
+@keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: translateY(-20px) scale(0.95);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+@keyframes slideOut {
+    from {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+    to {
+        opacity: 0;
+        transform: translateY(-20px) scale(0.95);
+    }
+}
+
+.modal-header {
+    background-color: var(--uas-blue);
+    color: white;
+    padding: 1.25rem 1.5rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    flex-shrink: 0;
+}
+
+.modal-header-content {
+    flex: 1;
+}
+
+.modal-header h2 {
+    color: white;
+    margin: 0 0 0.25rem 0;
+    font-size: 1.25rem;
+    font-weight: 600;
+}
+
+.modal-header p {
+    margin: 0;
+    color: rgba(255, 255, 255, 0.85);
+    font-size: 0.875rem;
+}
+
+.modal-close-btn {
+    background: transparent;
+    border: none;
+    color: white;
+    cursor: pointer;
+    padding: 0.25rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 4px;
+    transition: background-color 0.2s;
+    margin-left: 1rem;
+}
+
+.modal-close-btn:hover {
+    background-color: rgba(255, 255, 255, 0.1);
+}
+
+.modal-close-btn i,
+.modal-close-btn svg {
+    width: 20px;
+    height: 20px;
+    pointer-events: none;
+}
+
+.modal-body {
+    padding: 1.5rem;
+    background-color: #ffffff !important;
+    overflow-y: auto;
+    overflow-x: hidden;
+    flex: 1;
+    min-height: 0;
+}
+
+.modal-body .form-group {
+    position: relative;
+    overflow: visible;
+}
+
+.modal-body .custom-select {
+    position: relative;
+    z-index: 1000;
+}
+
+.modal-body .custom-select.open {
+    z-index: 10000;
+}
+
+.modal-body .form-group .tags { 
+    margin-top: 0.5rem; 
+}
+
+.modal-body .tags button {
+    padding: 0.5rem 1rem;
+    border-radius: var(--radius);
+    border: none;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.modal-body .tags button.selected {
+    background-color: var(--uas-gold);
+    color: var(--uas-blue);
+}
+
+.modal-body .tags button:not(.selected) {
+    background-color: #e9ecef;
+    color: #6c757d;
+}
+
+/* Form Actions */
+.form-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 0.75rem;
+    margin-top: 1.5rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--border-color);
+}
+
+.form-actions .btn {
+    min-width: 120px;
+}
+
+/* Labels con iconos */
+.form-group label {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-bottom: 0.5rem;
+    font-weight: 500;
+    color: var(--foreground);
+}
+
+.form-group label i,
+.form-group label svg {
+    width: 16px;
+    height: 16px;
+    color: var(--uas-gold);
+}
+
+/* Input con addon (sufijo) */
+.input-with-addon {
+    position: relative;
+    display: flex;
+    align-items: stretch;
+}
+
+.input-with-addon input {
+    flex: 1;
+    border-top-right-radius: 0;
+    border-bottom-right-radius: 0;
+    border-right: none;
+}
+
+.input-addon {
+    display: flex;
+    align-items: center;
+    padding: 0.75rem 1rem;
+    background: var(--muted);
+    border: 1px solid var(--border-color);
+    border-left: none;
+    border-top-right-radius: var(--radius);
+    border-bottom-right-radius: var(--radius);
+    font-size: 0.875rem;
+    color: var(--muted-foreground);
+    font-weight: 500;
+}
+
+[data-theme="dark"] .input-addon {
+    background: rgba(255, 255, 255, 0.05);
+}
+
+/* Checkbox mejorado */
+.form-group-checkbox {
+    margin-top: 1.5rem;
+    padding: 1rem;
+    background: var(--muted);
+    border-radius: var(--radius);
+}
+
+[data-theme="dark"] .form-group-checkbox {
+    background: rgba(255, 255, 255, 0.03);
+}
+
+.form-group-checkbox .checkbox-label {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.75rem;
+    cursor: pointer;
+    margin: 0;
+}
+
+.checkbox-custom {
+    width: 20px;
+    height: 20px;
+    border: 2px solid var(--border-color);
+    border-radius: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    margin-top: 2px;
+    transition: all 0.2s;
+    position: relative;
+}
+
+.checkbox-label input[type="checkbox"] {
+    position: absolute;
+    opacity: 0;
+    width: 0;
+    height: 0;
+}
+
+.checkbox-label input[type="checkbox"]:checked ~ .checkbox-custom {
+    background-color: var(--uas-blue);
+    border-color: var(--uas-blue);
+}
+
+.checkbox-label input[type="checkbox"]:checked ~ .checkbox-custom::after {
+    content: '✓';
+    color: white;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.checkbox-text {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+}
+
+.checkbox-text strong {
+    font-size: 0.9375rem;
+    color: var(--foreground);
+}
+
+.checkbox-text small {
+    font-size: 0.8125rem;
+    color: var(--muted-foreground);
+}
+
+/* Estilos para reportes en modal */
+.report-print-content {
+    background: white;
+    padding: 1.5rem;
+    border-radius: var(--radius);
+}
+
+.report-header {
+    text-align: center;
+    margin-bottom: 1.5rem;
+    border-bottom: 3px solid var(--uas-blue);
+    padding-bottom: 1rem;
+}
+
+.report-header h1 {
+    color: var(--uas-blue);
+    margin: 0;
+    font-size: 1.5rem;
+}
+
+.report-header h2 {
+    color: var(--uas-gold);
+    margin: 0.5rem 0 0 0;
+    font-size: 1.1rem;
+    font-weight: 500;
+}
+
+.report-info {
+    margin: 1.5rem 0;
+    background: var(--background);
+    padding: 1rem;
+    border-radius: calc(var(--radius) * 0.75);
+}
+
+.report-info h3 {
+    color: var(--uas-blue);
+    margin-top: 0;
+    margin-bottom: 1rem;
+    font-size: 1.1rem;
+}
+
+.report-info p {
+    margin: 0.5rem 0;
+    font-size: 0.95rem;
+}
+
+.report-info strong {
+    color: var(--uas-blue);
+}
+
+.report-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 1rem;
+}
+
+.report-table th {
+    background: var(--uas-blue);
+    color: white;
+    padding: 0.75rem;
+    text-align: left;
+    border: 1px solid var(--uas-gold);
+    font-weight: 500;
+}
+
+.report-table td {
+    padding: 0.75rem;
+    border: 1px solid var(--border-color);
+    font-size: 0.9rem;
+}
+
+.report-table tr:nth-child(even) {
+    background: var(--background);
+}
+
+.report-footer {
+    margin-top: 1.5rem;
+    text-align: center;
+    color: var(--muted-foreground);
+    font-size: 0.85rem;
+}
+
+.modal-actions {
+    display: flex;
+    gap: 0.75rem;
+    justify-content: flex-end;
+    margin-top: 1.5rem;
+}
+
+.modal-footer {
+    display: flex;
+    gap: 0.75rem;
+    padding: 1rem 1.5rem;
+    background-color: #f5f6f7;
+    border-top: 1px solid #e9ecef;
+    justify-content: flex-end;
+    margin: 1.5rem -1.5rem -1.5rem -1.5rem;
+    width: auto;
+    flex-shrink: 0;
+}
+
+.modal-footer .btn {
+    flex: 0 0 auto;
+    min-width: 100px;
+    padding: 0.625rem 1.5rem;
+    font-weight: 500;
+}
+
+/* Rangos de horarios */
+#rangos-container {
+    overflow: hidden;
+    transition: max-height 0.3s ease-out, opacity 0.3s ease-out, margin-top 0.3s ease-out;
+}
+
+#rangos-container.collapsed {
+    max-height: 0;
+    opacity: 0;
+    margin-top: 0;
+}
+
+#rangos-container.expanded {
+    max-height: 500px;
+    opacity: 1;
+    margin-top: 0.75rem;
+}
+
+.rangos-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    padding: 0.5rem;
+    background-color: #f8f9fa;
+    border-radius: 6px;
+}
+
+.rango-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.5rem 0.75rem;
+    background-color: white;
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+    font-size: 0.9rem;
+    animation: slideInRango 0.3s ease-out;
+}
+
+@keyframes slideInRango {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.rango-text {
+    color: var(--uas-blue);
+    font-weight: 500;
+}
+
+.btn-remove-rango {
+    background: none;
+    border: none;
+    color: #dc3545;
+    cursor: pointer;
+    padding: 0.25rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 4px;
+    transition: background-color 0.2s;
+}
+
+.btn-remove-rango:hover {
+    background-color: rgba(220, 53, 69, 0.1);
+}
+
+.btn-remove-rango i,
+.btn-remove-rango svg {
+    pointer-events: none;
+}
+
+.btn-quick-time {
+    padding: 0.4rem 0.75rem;
+    border-radius: 6px;
+    font-size: 0.85rem;
+    background-color: rgba(255, 183, 27, 0.1);
+    color: var(--uas-blue);
+    border: 1px solid rgba(255, 183, 27, 0.3);
+    cursor: pointer;
+    transition: all 0.2s;
+    white-space: nowrap;
+}
+
+.btn-quick-time:hover {
+    background-color: rgba(255, 183, 27, 0.2);
+    border-color: rgba(255, 183, 27, 0.5);
+}
+
+.btn-quick-time.selected {
+    background-color: var(--uas-gold);
+    color: var(--uas-blue);
+    border-color: var(--uas-gold);
+    font-weight: 600;
+}
+
+/* Dark Theme Adjustments */
+[data-theme="dark"] .modal-container {
+    background-color: #1a2332 !important;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.9);
+}
+
+[data-theme="dark"] .modal-header {
+    background-color: var(--uas-blue);
+}
+
+[data-theme="dark"] .modal-body {
+    background-color: #1a2332 !important;
+}
+
+[data-theme="dark"] .modal-footer {
+    background-color: rgba(0, 0, 0, 0.2);
+    border-top-color: var(--border-color);
+}
+
+[data-theme="dark"] .modal-body .tags button:not(.selected) {
+    background-color: var(--background);
+    color: var(--muted-foreground);
+    border: 1px solid var(--border-color);
+}
+
+[data-theme="dark"] .modal-body .tags button:not(.selected):hover {
+    background-color: var(--card);
+}
+
+[data-theme="dark"] .report-print-content {
+    background: var(--card);
+}
+
+[data-theme="dark"] .report-header {
+    border-bottom-color: var(--uas-gold);
+}
+
+[data-theme="dark"] .report-header h1 {
+    color: var(--uas-gold);
+}
+
+[data-theme="dark"] .report-header h2 {
+    color: var(--uas-gold);
+}
+
+[data-theme="dark"] .report-info {
+    background: var(--background);
+}
+
+[data-theme="dark"] .report-info h3 {
+    color: var(--uas-gold);
+}
+
+[data-theme="dark"] .report-info strong {
+    color: var(--uas-gold);
+}
+
+[data-theme="dark"] .report-table th {
+    background: var(--uas-blue);
+    border-color: var(--uas-gold);
+}
+
+[data-theme="dark"] .report-table td {
+    border-color: var(--border-color);
+    color: var(--foreground);
+}
+
+[data-theme="dark"] .report-table tr:nth-child(even) {
+    background: var(--background);
+}
+
+[data-theme="dark"] .report-footer {
+    color: var(--muted-foreground);
+}
+
+[data-theme="dark"] .rangos-list {
+    background-color: rgba(0, 40, 77, 0.2);
+    border: 1px solid var(--border-color);
+}
+
+[data-theme="dark"] .rango-item {
+    background-color: rgba(26, 35, 50, 0.5);
+    border-color: rgba(255, 255, 255, 0.1);
+}
+
+[data-theme="dark"] .rango-text {
+    color: var(--foreground);
+}
+
+/* Responsive Styles */
+@media (max-width: 768px) {
+    .modal-container {
+        max-width: 95%;
+        margin: 1rem;
+        max-height: calc(100vh - 2rem);
+    }
+    
+    .modal-backdrop {
+        padding: 1rem;
+    }
+    
+    .modal-container.modal-large {
+        max-width: 95%;
+    }
+    
+    .report-table {
+        font-size: 0.85rem;
+    }
+    
+    .report-table th,
+    .report-table td {
+        padding: 0.5rem;
+    }
+    
+    .report-header h1 {
+        font-size: 1.25rem;
+    }
+    
+    .report-header h2 {
+        font-size: 1rem;
+    }
+    
+    .modal-backdrop {
+        padding: 0.5rem;
+        align-items: flex-start;
+        padding-top: 2rem;
+    }
+    
+    .modal-container {
+        width: 95%;
+        max-width: 95%;
+        max-height: 85vh;
+        margin: 0 auto;
+        border-radius: 20px;
+        overflow: hidden;
+    }
+    
+    .modal-header {
+        padding: 0.75rem;
+    }
+    
+    .modal-header h2 {
+        font-size: 1rem;
+    }
+    
+    .modal-body {
+        padding: 0.75rem;
+        max-height: 60vh;
+        overflow-y: auto;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+        -ms-overflow-style: none;
+    }
+    
+    .modal-body::-webkit-scrollbar {
+        display: none;
+    }
+    
+    .modal-body .form-group {
+        margin-bottom: 0.75rem;
+    }
+    
+    .modal-body label {
+        font-size: 0.85rem;
+        margin-bottom: 0.25rem;
+    }
+    
+    .modal-body input,
+    .modal-body select,
+    .modal-body textarea {
+        font-size: 0.9rem;
+        padding: 0.5rem;
+        border-radius: 10px;
+    }
+    
+    .modal-footer {
+        padding: 0.75rem 1rem;
+        flex-direction: column-reverse;
+        gap: 0.5rem;
+        justify-content: center;
+    }
+    
+    .modal-footer .btn {
+        width: 85%;
+        max-width: 300px;
+        margin: 0 auto;
+        padding: 0.75rem 1rem;
+        font-size: 0.95rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .modal-container {
+        max-width: 100%;
+        margin: 0.5rem;
+        border-radius: 8px;
+    }
+    
+    .modal-header,
+    .modal-body {
+        padding: 1rem;
+    }
+    
+    .report-print-content {
+        padding: 1rem;
+    }
+    
+    .report-table {
+        font-size: 0.75rem;
+    }
+    
+    .report-table th,
+    .report-table td {
+        padding: 0.4rem;
+    }
+    
+    .modal-actions {
+        flex-direction: column;
+    }
+    
+    .modal-actions .btn {
+        width: 100%;
+    }
+    
+    .modal-container {
+        width: 95%;
+        margin: 0 auto;
+        border-radius: 20px;
+        max-height: 90vh;
+    }
+}

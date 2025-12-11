@@ -1,0 +1,79 @@
+/* ==========================================================================
+   Botones
+   ========================================================================== */
+
+/* Regla base y genérica para todos los botones */
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    padding: 0.75rem 1.5rem;
+    border-radius: var(--radius);
+    border: 1px solid transparent;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background-color 0.2s, color 0.2s, border-color 0.2s;
+}
+
+/* Iconos dentro de botones no deben interceptar clicks */
+.btn svg,
+.btn i {
+    pointer-events: none;
+}
+
+/* Variantes de Color */
+.btn-primary {
+    background-color: var(--uas-blue);
+    color: white;
+}
+.btn-primary:hover {
+    background-color: var(--uas-blue-light);
+}
+
+.btn-secondary {
+    background-color: var(--uas-blue);
+    color: white;
+}
+.btn-secondary:hover {
+    background-color: var(--uas-blue-light);
+}
+
+.btn-ghost {
+    background-color: transparent;
+    color: var(--sidebar-foreground);
+    padding: 0.4rem 0.7rem;
+    flex-shrink: 0;
+    font-size: 0.9rem;
+}
+.btn-ghost:hover {
+    background-color: var(--uas-blue-light);
+}
+
+.btn-outline {
+    border-color: var(--border-color);
+    background-color: white;
+    color: var(--foreground);
+}
+.btn-outline:hover {
+    background-color: #f1f1f1;
+}
+
+.btn-danger {
+    background-color: #dc3545;
+    color: white;
+    border: none;
+}
+.btn-danger:hover {
+    background-color: #c82333;
+}
+
+/* Reglas Específicas por Contexto */
+.login-content .btn-primary {
+    width: 100%;
+    margin-top: 1rem;
+}
+
+.modal-footer .btn {
+    flex: 1;
+}

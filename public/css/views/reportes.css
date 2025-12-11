@@ -1,0 +1,194 @@
+/* ==========================================================================
+   Vista de Reportes
+   ========================================================================== */
+
+.report-type-options {
+    display: flex;
+    gap: 0.75rem;
+    margin-top: 0.5rem;
+}
+
+.report-type-btn {
+    flex: 1;
+    padding: 0.75rem;
+    border: 2px solid var(--border-color);
+    border-radius: var(--radius);
+    background-color: white;
+    color: var(--foreground);
+    font-weight: 500;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    transition: all 0.2s ease;
+}
+
+.report-type-btn:hover {
+    border-color: var(--uas-blue);
+    background-color: rgba(0, 51, 102, 0.05);
+}
+
+.report-type-btn.active {
+    border-color: var(--uas-gold);
+    background-color: var(--uas-gold);
+    color: var(--uas-blue);
+}
+
+.report-type-btn svg {
+    width: 1.25rem;
+    height: 1.25rem;
+}
+
+.report-preview-area {
+    min-height: 400px;
+    background-color: var(--background);
+    border-radius: var(--radius);
+    padding: 1.5rem;
+}
+
+.preview-title {
+    color: var(--uas-blue);
+    font-size: 1.25rem;
+    margin-bottom: 1.5rem;
+    padding-bottom: 0.75rem;
+    border-bottom: 2px solid var(--uas-gold);
+}
+
+.preview-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+}
+
+.preview-item {
+    background-color: white;
+    padding: 1rem;
+    border-radius: calc(var(--radius) * 0.75);
+    border-left: 4px solid var(--uas-gold);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+.preview-item div {
+    margin-bottom: 0.5rem;
+    font-size: 0.9rem;
+}
+
+.preview-item div:last-child {
+    margin-bottom: 0;
+}
+
+.preview-item strong {
+    color: var(--uas-blue);
+    margin-right: 0.5rem;
+}
+
+.report-preview-header {
+    background-color: #F8F9FA;
+    border-radius: var(--radius) var(--radius) 0 0;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .report-type-options {
+        flex-direction: column;
+    }
+    
+    .preview-item {
+        padding: 0.75rem;
+        font-size: 0.85rem;
+    }
+}
+
+/* ==========================================================================
+   Modo Oscuro
+   ========================================================================== */
+
+[data-theme="dark"] .report-type-btn {
+    background-color: var(--card);
+    border-color: var(--border-color);
+    color: var(--foreground);
+}
+
+[data-theme="dark"] .report-type-btn:hover {
+    background-color: var(--card-hover);
+    border-color: var(--uas-gold);
+}
+
+[data-theme="dark"] .report-type-btn.active {
+    background-color: var(--uas-gold);
+    border-color: var(--uas-gold);
+    color: var(--uas-blue);
+}
+
+[data-theme="dark"] .report-preview-area {
+    background-color: var(--card);
+    border-radius: var(--radius);
+}
+
+[data-theme="dark"] .preview-title {
+    color: var(--uas-gold);
+    border-bottom-color: var(--uas-gold);
+}
+
+[data-theme="dark"] .preview-item {
+    background-color: var(--background);
+    border-left-color: var(--uas-gold);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+}
+
+[data-theme="dark"] .preview-item strong {
+    color: var(--uas-gold);
+}
+
+[data-theme="dark"] .report-preview-header {
+    background-color: var(--card);
+    border-radius: var(--radius) var(--radius) 0 0;
+}
+
+/* Estilos para reportes en modal - modo oscuro */
+[data-theme="dark"] .report-print-content {
+    background: var(--card);
+}
+
+[data-theme="dark"] .report-header {
+    border-bottom-color: var(--uas-gold);
+}
+
+[data-theme="dark"] .report-header h1 {
+    color: var(--uas-gold);
+}
+
+[data-theme="dark"] .report-header h2 {
+    color: var(--uas-gold);
+}
+
+[data-theme="dark"] .report-info {
+    background: var(--background);
+}
+
+[data-theme="dark"] .report-info h3 {
+    color: var(--uas-gold);
+}
+
+[data-theme="dark"] .report-info strong {
+    color: var(--uas-gold);
+}
+
+[data-theme="dark"] .report-table th {
+    background: var(--uas-blue);
+    border-color: var(--uas-gold);
+}
+
+[data-theme="dark"] .report-table td {
+    border-color: var(--border-color);
+    color: var(--foreground);
+}
+
+[data-theme="dark"] .report-table tr:nth-child(even) {
+    background: var(--background);
+}
+
+[data-theme="dark"] .report-footer {
+    color: var(--muted-foreground);
+}

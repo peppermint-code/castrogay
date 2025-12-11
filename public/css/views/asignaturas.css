@@ -1,0 +1,23 @@
+/* ==========================================================================
+   Asignaturas - Vista específica
+   ========================================================================== */
+
+/* Grid especial para asignaturas (4 columnas) */
+.grid-asignaturas { 
+    grid-template-columns: repeat(4, minmax(0, 1fr)); 
+}
+
+@media (max-width: 1024px) {
+    .grid-asignaturas { 
+        grid-template-columns: repeat(3, minmax(0, 1fr)); 
+    }
+}
+
+@media (max-width: 768px) {
+    .grid-asignaturas {
+        grid-template-columns: repeat(1, minmax(0, 1fr));
+    }
+}
+
+/* Nota: Los estilos de card-header, card-content, etc. están en cards.css
+   Esta vista principalmente usa los componentes generales */

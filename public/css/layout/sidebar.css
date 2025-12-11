@@ -1,0 +1,159 @@
+/* ==========================================================================
+   SIDEBAR - Barra Lateral de Navegación
+   ========================================================================== */
+
+.sidebar {
+    background-color: var(--uas-blue);
+    color: var(--sidebar-foreground);
+    width: 200px;
+    min-height: 100vh;
+    box-shadow: 2px 0 5px rgba(0,0,0,0.1);
+    position: relative;
+    z-index: 10;
+}
+
+/* Animación solo en carga inicial */
+.initial-load .sidebar {
+    animation: slideInFromLeft 0.5s ease-out;
+}
+
+.sidebar-menu {
+    padding: 1rem;
+}
+
+.sidebar-button {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.75rem 1rem;
+    padding-left: 1rem;
+    border-radius: var(--radius);
+    margin-bottom: 0.5rem;
+    background-color: transparent;
+    color: white;
+    border: none;
+    cursor: pointer;
+    text-align: left;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    position: relative;
+    overflow: hidden;
+}
+
+/* Barra indicadora izquierda */
+.sidebar-button::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 4px;
+    height: 0%;
+    background-color: var(--uas-gold);
+    border-radius: 0 4px 4px 0;
+    transition: height 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Animación escalonada solo en carga inicial */
+.initial-load .sidebar-button {
+    animation: slideInFromLeft 0.5s ease-out backwards;
+}
+
+.initial-load .sidebar-button:nth-child(1) { animation-delay: 0.1s; }
+.initial-load .sidebar-button:nth-child(2) { animation-delay: 0.15s; }
+.initial-load .sidebar-button:nth-child(3) { animation-delay: 0.2s; }
+.initial-load .sidebar-button:nth-child(4) { animation-delay: 0.25s; }
+.initial-load .sidebar-button:nth-child(5) { animation-delay: 0.3s; }
+.initial-load .sidebar-button:nth-child(6) { animation-delay: 0.35s; }
+.initial-load .sidebar-button:nth-child(7) { animation-delay: 0.4s; }
+
+.sidebar-button:hover:not(.active) {
+    background-color: rgba(255, 183, 27, 0.2);
+    transform: translateX(8px);
+    padding-left: 1.5rem;
+}
+
+.sidebar-button:hover:not(.active)::before {
+    height: 70%;
+}
+
+.sidebar-button.active {
+    background-color: var(--uas-gold);
+    color: var(--uas-blue);
+    font-weight: 500;
+    transform: translateX(8px);
+    padding-left: 1.5rem;
+}
+
+.sidebar-button.active::before {
+    height: 100%;
+    background-color: var(--uas-blue);
+}
+
+.sidebar-button i,
+.sidebar-button svg {
+    pointer-events: none;
+}
+
+/* Overlay para cerrar sidebar en móvil */
+.sidebar-overlay {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.5);
+    z-index: 999;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.sidebar-overlay.active {
+    display: block;
+    opacity: 1;
+}
+
+/* Prevenir scroll cuando el sidebar móvil está abierto */
+body.sidebar-open {
+    overflow: hidden;
+}
+
+/* Dark Theme Adjustments */
+[data-theme="dark"] .sidebar {
+    background-color: #00284d !important;
+}
+
+[data-theme="dark"] .sidebar-button:hover:not(.active) {
+    background-color: rgba(255, 183, 27, 0.15);
+}
+
+/* Responsive - Mobile */
+@media (max-width: 768px) {
+    .sidebar {
+        position: fixed;
+        top: 0;
+        left: -250px;
+        width: 250px;
+        height: 100vh;
+        z-index: 1000;
+        transition: left 0.3s ease;
+        overflow-y: auto;
+        padding-top: 3rem;
+    }
+    
+    .sidebar.mobile-open {
+        left: 0;
+    }
+}
+
+@media (min-width: 769px) and (max-width: 1024px) {
+    .sidebar {
+        width: 180px;
+    }
+    
+    .sidebar-button {
+        padding: 0.6rem 0.8rem;
+        font-size: 0.9rem;
+    }
+}

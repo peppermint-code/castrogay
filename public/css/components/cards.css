@@ -1,0 +1,511 @@
+/* ==========================================================================
+   CARDS - Tarjetas y Componentes de Contenido
+   ========================================================================== */
+
+.card {
+    background-color: var(--card);
+    border: none;
+    border-radius: var(--radius);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+    transition: box-shadow 0.2s ease, transform 0.2s ease;
+    animation: fadeInUp 0.5s ease-out backwards;
+}
+
+.card:hover {
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.12);
+    transform: translateY(-2px);
+}
+
+.card-header {
+    padding: 1rem 1.25rem;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.card-header.bg-blue {
+    background-color: var(--uas-blue);
+    color: white;
+    border-top-left-radius: var(--radius);
+    border-top-right-radius: var(--radius);
+}
+
+.card-header.bg-gold {
+    background-color: var(--uas-blue);
+    color: white;
+    border-top-left-radius: var(--radius);
+    border-top-right-radius: var(--radius);
+}
+
+.card-header.bg-blue-light {
+    background-color: var(--uas-blue-light);
+    color: white;
+    border-top-left-radius: var(--radius);
+    border-top-right-radius: var(--radius);
+}
+
+.card-header-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+}
+
+.card-title-group {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.card-title-group .icon-wrapper {
+    padding: 0.5rem;
+    border-radius: 9999px;
+    display: flex;
+}
+
+.card-title-group .icon-wrapper.bg-gold { 
+    background-color: var(--uas-gold); 
+}
+
+.card-title-group .icon-wrapper.bg-white { 
+    background-color: white; 
+}
+
+.card-header.bg-gold .icon-wrapper.bg-white {
+    background-color: var(--uas-gold);
+}
+
+.card-title-group .icon-wrapper i,
+.card-title-group .icon-wrapper svg { 
+    color: var(--uas-blue); 
+    stroke: var(--uas-blue);
+    width: 1.5rem; 
+    height: 1.5rem; 
+}
+
+.card-title-group .icon-wrapper.bg-gold i,
+.card-title-group .icon-wrapper.bg-gold svg {
+    color: white;
+    stroke: white;
+    opacity: 1;
+}
+
+.card-title-group .icon-wrapper i.text-gold { 
+    color: var(--uas-gold); 
+    opacity: 1;
+}
+
+.card-title {
+    font-size: 1.1rem;
+    font-weight: 500;
+}
+
+.card-header.bg-blue .card-title,
+.card-header.bg-blue-light .card-title { 
+    color: white; 
+}
+
+.card-actions {
+    display: flex;
+    gap: 0.25rem;
+}
+
+.card-actions button {
+    padding: 0.5rem;
+    background: transparent;
+    border: none;
+    color: white;
+    cursor: pointer;
+    border-radius: var(--radius);
+    transition: background-color 0.2s;
+}
+
+.card-header.bg-gold .card-actions button { 
+    color: white; 
+}
+
+.card-actions button:hover { 
+    background-color: var(--uas-blue-light); 
+}
+
+.card-header.bg-gold .card-actions button:hover { 
+    background-color: rgba(255, 255, 255, 0.2); 
+}
+
+.card-actions button.delete:hover { 
+    background-color: var(--destructive); 
+}
+
+.card-actions button i,
+.card-actions button svg { 
+    width: 1rem; 
+    height: 1rem;
+    pointer-events: none;
+}
+
+.card-content {
+    padding: 1rem 1.25rem;
+}
+
+.card-content .info-row {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.875rem;
+    margin-bottom: 0.75rem;
+}
+
+.info-row i { 
+    color: var(--uas-gold); 
+    width: 1rem; 
+    height: 1rem; 
+}
+
+.info-row span { 
+    color: var(--uas-blue); 
+    word-break: break-all; 
+}
+
+.info-row .status-icon {
+    width: 1rem;
+    height: 1rem;
+}
+
+.info-row .status-icon.status-active {
+    color: #16a34a;
+    stroke: #16a34a;
+}
+
+.info-row .status-icon.status-inactive {
+    color: #dc2626;
+    stroke: #dc2626;
+}
+
+.info-row .status-text.status-active {
+    color: #16a34a;
+    font-weight: 500;
+}
+
+.info-row .status-text.status-inactive {
+    color: #dc2626;
+    font-weight: 500;
+}
+
+/* Stat Cards */
+.stat-card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.75rem;
+    flex-wrap: nowrap;
+}
+
+.stat-card-title {
+    font-size: 1rem;
+    color: var(--uas-blue);
+    margin: 0;
+    line-height: 1.4;
+    flex: 1;
+    min-width: 0;
+    word-wrap: break-word;
+}
+
+.stat-card-value {
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: var(--uas-blue);
+}
+
+/* Profile Cards */
+.perfil-card {
+    min-height: auto !important;
+    height: auto !important;
+    max-width: 350px;
+}
+
+.perfil-card .card-header {
+    padding: 0.75rem !important;
+    min-height: auto !important;
+}
+
+.perfil-card .card-content {
+    padding: 0.75rem !important;
+    gap: 0.5rem;
+    display: flex;
+    flex-direction: column;
+}
+
+.perfil-card .info-row {
+    margin-bottom: 0 !important;
+    padding: 0.25rem 0;
+}
+
+.perfil-card .perfil-email {
+    font-size: 0.75rem;
+    opacity: 0.9;
+}
+
+/* Tags Container */
+.tags-container {
+    padding-top: 0.5rem;
+    margin-top: 0.5rem;
+    border-top: 1px solid var(--border-color);
+}
+
+.tags-container p { 
+    font-size: 0.75rem; 
+    color: var(--muted-foreground); 
+    margin: 0 0 0.5rem; 
+}
+
+.tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem;
+}
+
+.tag {
+    padding: 0.25rem 0.5rem;
+    border-radius: 4px;
+    font-size: 0.75rem;
+    background-color: rgba(255, 183, 27, 0.2);
+    color: var(--uas-blue);
+}
+
+.tag-nivel {
+    padding: 0.2rem 0.5rem;
+    border-radius: 12px;
+    font-size: 0.7rem;
+    background-color: rgba(255, 183, 27, 0.25);
+    color: white;
+    font-weight: 500;
+    display: inline-block;
+    margin-top: 0.15rem;
+}
+
+.tag-small {
+    padding: 0.15rem 0.4rem;
+    border-radius: 3px;
+    font-size: 0.7rem;
+    background-color: rgba(255, 183, 27, 0.2);
+    color: var(--uas-blue);
+    font-weight: 500;
+}
+
+/* Maestro Cards */
+.maestro-card {
+    height: auto;
+    align-self: start;
+}
+
+.maestro-matricula {
+    font-size: 0.8125rem;
+    color: var(--muted-foreground);
+    margin-top: 0.25rem;
+    display: block;
+}
+
+.maestro-compact-info {
+    display: flex;
+    flex-direction: column;
+    gap: 0.875rem;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid var(--border);
+}
+
+.maestro-toggle-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    width: 100%;
+    padding: 0.75rem;
+    margin-top: 1rem;
+    background: var(--muted);
+    border: none;
+    border-radius: 8px;
+    color: var(--foreground);
+    font-size: 0.875rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.maestro-toggle-btn:hover {
+    background: var(--uas-blue-light);
+    color: var(--uas-blue);
+}
+
+.maestro-toggle-btn .toggle-icon {
+    width: 16px;
+    height: 16px;
+    transition: transform 0.3s ease;
+}
+
+.maestro-expanded-content {
+    display: flex;
+    flex-direction: column;
+    gap: 0.875rem;
+    padding-top: 1rem;
+    margin-top: 1rem;
+    border-top: 1px solid var(--border);
+    transition: max-height 0.3s ease, opacity 0.3s ease;
+    opacity: 1;
+}
+
+.maestro-expanded-content[style*="max-height: 0"] {
+    opacity: 0;
+    margin-top: 0;
+    padding-top: 0;
+}
+
+/* Card Footer */
+.card-footer {
+    border-top: 1px solid var(--border-color);
+    padding: 0.75rem 1rem;
+    background: var(--background);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-radius: 0 0 var(--radius) var(--radius);
+}
+
+/* Clickable Cards */
+.card-clickable {
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.card-clickable:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.15);
+}
+
+/* Empty State */
+.empty-state {
+    text-align: center;
+    padding: 3rem;
+}
+
+.empty-state i {
+    width: 4rem;
+    height: 4rem;
+    color: rgba(0, 51, 102, 0.2);
+    margin-bottom: 1rem;
+}
+
+.empty-state p {
+    color: rgba(0, 51, 102, 0.6);
+    margin: 0;
+}
+
+.empty-state .hint {
+    font-size: 0.875rem;
+    color: var(--muted-foreground);
+}
+
+/* Dark Theme Adjustments */
+[data-theme="dark"] .card {
+    background-color: var(--card);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.5);
+    border: none;
+}
+
+[data-theme="dark"] .card:hover {
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.7);
+}
+
+[data-theme="dark"] .card-clickable:hover {
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.4);
+}
+
+[data-theme="dark"] .info-row {
+    color: var(--foreground);
+}
+
+[data-theme="dark"] .info-row i {
+    color: var(--uas-gold);
+}
+
+[data-theme="dark"] .info-row span {
+    color: var(--foreground);
+}
+
+[data-theme="dark"] .info-row .status-icon.status-active {
+    color: #22c55e;
+    stroke: #22c55e;
+}
+
+[data-theme="dark"] .info-row .status-icon.status-inactive {
+    color: #ef4444;
+    stroke: #ef4444;
+}
+
+[data-theme="dark"] .stat-card-value {
+    color: white;
+}
+
+[data-theme="dark"] .stat-card-title {
+    color: var(--foreground);
+}
+
+[data-theme="dark"] .tag {
+    background-color: rgba(255, 183, 27, 0.15);
+    color: var(--uas-gold);
+    border: 1px solid rgba(255, 183, 27, 0.3);
+}
+
+[data-theme="dark"] .tag-nivel {
+    background-color: rgba(255, 183, 27, 0.3);
+    color: white;
+    border: 1px solid rgba(255, 183, 27, 0.4);
+}
+
+[data-theme="dark"] .tag-small {
+    background-color: rgba(255, 183, 27, 0.15);
+    color: var(--uas-gold);
+    border: 1px solid rgba(255, 183, 27, 0.3);
+}
+
+[data-theme="dark"] .empty-state {
+    background-color: var(--card);
+    color: var(--foreground);
+}
+
+[data-theme="dark"] .empty-state p {
+    color: var(--muted-foreground);
+}
+
+/* Responsive Adjustments */
+@media (max-width: 768px) {
+    .card-header {
+        padding: 0.875rem 1rem;
+    }
+    
+    .card-content {
+        padding: 0.875rem 1rem;
+    }
+    
+    .card-title {
+        font-size: 1rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .card-header {
+        padding: 0.75rem 0.875rem;
+    }
+    
+    .card-content {
+        padding: 0.75rem 0.875rem;
+    }
+    
+    .card-title {
+        font-size: 0.95rem;
+    }
+    
+    .stat-card-title {
+        font-size: 0.85rem;
+    }
+    
+    .stat-card-value {
+        font-size: 1.2rem;
+    }
+}
